@@ -33,36 +33,43 @@ const firebaseConfig = {
   appId: APP_ID,
   measurementId: MEASUREMENT_ID,
 };
-const app = initializeApp(firebaseConfig);
 
-export const auth = getAuth(app);
-export { app as default };
+let app: any;
+let auth: any;
+let storage: any;
+let db: any;
 
-export const storage = getStorage(app);
-export const db = getFirestore(app);
+if (typeof window !== "undefined") {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  storage = getStorage(app);
+  db = getFirestore(app);
 
-onSnapshot(
-  query(collection(db, "messages"), orderBy("created_at", "asc")),
-  (querySnapshot) => {
-    const messages = querySnapshot.docs.map((x) => ({
-      id: x.id,
-      ...x.data(),
-      created_at: String(new Date(x.data().created_at?.seconds * 1000)),
-    }));
-    store.dispatch(setMessages(messages));
-  }
-);
-onSnapshot(
-  query(collection(db, "chats"), orderBy("created_at", "asc")),
-  (querySnapshot) => {
-    const chats = querySnapshot.docs.map((x) => ({
-      id: x.id,
-      ...x.data(),
-      created_at: String(new Date(x.data().created_at?.seconds * 1000)),
-    }));
-    store.dispatch(setChats(chats));
-  }
-);
+  onSnapshot(
+    query(collection(db, "messages"), orderBy("created_at", "asc")),
+    (querySnapshot) => {
+      const messages = querySnapshot.docs.map((x) => ({
+        id: x.id,
+        ...x.data(),
+        created_at: String(new Date(x.data().created_at?.seconds * 1000)),
+      }));
+      store.dispatch(setMessages(messages));
+    }
+  );
+  onSnapshot(
+    query(collection(db, "chats"), orderBy("created_at", "asc")),
+    (querySnapshot) => {
+      const chats = querySnapshot.docs.map((x) => ({
+        id: x.id,
+        ...x.data(),
+        created_at: String(new Date(x.data().created_at?.seconds * 1000)),
+      }));
+      store.dispatch(setChats(chats));
+    }
+  );
+}
+
+export { auth, app as default, storage, db };
 
 export async function sendMessage(payload: IMessage) {
   try {
