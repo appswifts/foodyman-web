@@ -23,6 +23,10 @@ const nextConfig = {
         hostname: "demo-api.foodyman.org",
       },
       {
+        protocol: "https",
+        hostname: "foodyman.s3.amazonaws.com",
+      },
+      {
         protocol: process.env.NEXT_PUBLIC_PROTOCOL,
         hostname: "lh3.googleusercontent.com",
       },
